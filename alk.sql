@@ -1,12 +1,26 @@
-CREATE DATABASE sample_db;
+CREATE DATABASE IF NOT EXISTS company_db;
+USE company_db;
 
-USE sample_db;
-
-CREATE TABLE users (
-    id INT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(150)
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
 );
 
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary INT,
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)
+);
 
-insert into users (id, name, email) values (1, 'John Doe', 'gfddnhgfd')
+INSERT INTO departments VALUES 
+(1, 'IT'), 
+(2, 'HR'), 
+(3, 'Sales');
+
+INSERT INTO employees VALUES 
+(101, 'Aarav', 60000, 1),
+(102, 'ESHA', 34555, 2),
+(103, 'Rohan', 55000, 1),
+(104, 'Ananya', 50000, 3);
